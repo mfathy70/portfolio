@@ -6,7 +6,7 @@
 window.PROFILE = {
   name: "Mohamed Fathy",
   role: "Software Developer",
-  photo: "",                  // optional portrait, e.g. "assets/me.jpg" (a transparent PNG stands out of the circle); empty hides it
+  photo: "assets/me.png",     // optional portrait, e.g. "assets/me.jpg" (a transparent PNG stands out of the circle); empty hides it
   bio: "I build cross-platform mobile apps with Flutter and web platforms with Laravel and React. Everything below is live — tap “Try live” to use it right in your browser.",
   aboutSub: "Flutter developer with a Laravel backend · Port Said, Egypt · open to remote and relocation",
   about:
