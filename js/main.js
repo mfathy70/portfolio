@@ -43,16 +43,110 @@
     return null;
   };
 
-  /* ---------- Header ---------- */
-  document.title = `${P.name || "Portfolio"} — ${P.role || "Flutter Apps"}`;
+  /* ---------- Icons (inline SVG, stroke style) ---------- */
+  const ICONS = {
+    github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+    linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    phoneCall: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
+    phone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/>',
+    bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>',
+    brush: '<path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/>',
+    code: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>'
+  };
+  const icon = (name, size = 22) => {
+    const span = el("span", { class: "ico", "aria-hidden": "true" });
+    span.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.code}</svg>`;
+    return span;
+  };
+
+  /* ---------- Header, hero, about, footer ---------- */
+  const L = P.links || {};
+  document.title = `${P.name || "Portfolio"} — ${P.role || "Developer"}`;
+
+  const logoText = P.logo || (P.name || "").split(" ")[0] || "Portfolio";
+  ["logo", "footerLogo"].forEach((id) => {
+    $(id).replaceChildren(el("span", { text: logoText.slice(0, 1) }), el("b", { text: logoText.slice(1) }));
+  });
+
   $("name").textContent = P.name || "";
   $("role").textContent = P.role || "";
-  $("bio").textContent = P.bio || "";
-  const L = P.links || {};
-  if (L.github) $("links").append(linkBtn("GitHub", L.github, "btn ghost"));
-  if (L.linkedin) $("links").append(linkBtn("LinkedIn", L.linkedin, "btn ghost"));
-  if (L.email) $("links").append(el("a", { class: "btn ghost", href: `mailto:${L.email}`, text: "Email" }));
-  if (L.cv) $("links").append(linkBtn("Download CV", L.cv, "btn primary"));
+
+  const socials = () => [
+    L.github && el("a", { class: "social", href: L.github, target: "_blank", rel: "noopener", "aria-label": "GitHub" }, icon("github", 16)),
+    L.linkedin && el("a", { class: "social", href: L.linkedin, target: "_blank", rel: "noopener", "aria-label": "LinkedIn" }, icon("linkedin", 16)),
+    L.email && el("a", { class: "social", href: `mailto:${L.email}`, "aria-label": "Email" }, icon("mail", 16))
+  ].filter(Boolean);
+  $("socials").replaceChildren(...socials());
+  $("footerSocials").replaceChildren(...socials());
+
+  const cvBtn = () => el("a", { class: "btn primary", href: L.cv, target: "_blank", rel: "noopener" }, [icon("download", 16), "Download CV"]);
+  if (L.cv) {
+    $("heroActions").append(el("a", { class: "btn outline", href: L.cv, target: "_blank", rel: "noopener", text: "Download CV" }));
+    $("aboutActions").append(cvBtn());
+  } else {
+    $("heroActions").append(el("a", { class: "btn outline", href: "#portfolio", text: "See my work" }));
+    $("aboutActions").append(el("a", { class: "btn primary", href: "#contact" }, [icon("mail", 16), "Get in touch"]));
+  }
+
+  // Stats come from the projects themselves, so they never go stale.
+  const WEBSITES = window.WEBSITES || [];
+  const total = APPS.length + WEBSITES.length;
+  const stats = (P.stats || [{ value: "auto", label: "Live projects" }]).map((x) => [x.value === "auto" ? total : x.value, x.label]);
+  $("stats").replaceChildren(...stats.map(([n, label]) =>
+    el("div", { class: "stat" }, [el("strong", { text: `${n}` }), el("span", { text: label })])));
+
+  const photo = (src) => src
+    ? (/\.png$/i.test(src)
+      ? el("div", { class: "cutout-clip" }, el("img", { src, alt: P.name || "" }))
+      : el("img", { src, alt: P.name || "" }))
+    : el("span", { class: "initials", text: initials(P.name || "?") });
+  // A transparent cut-out (PNG) stands in front of the shape with the head above it, like the design.
+  const isCutout = (src) => /\.png$/i.test(src || "");
+  $("photo").replaceChildren(photo(P.photo));
+  $("photo").classList.toggle("cutout", isCutout(P.photo));
+  const aboutSrc = P.aboutPhoto || P.photo;
+  $("aboutPhoto").replaceChildren(photo(aboutSrc));
+  $("aboutPhoto").classList.toggle("cutout", isCutout(aboutSrc));
+
+  $("servicesSub").textContent = P.servicesSub || "";
+  $("servicesList").replaceChildren(...(P.services || []).map((x) =>
+    el("article", { class: "service" }, [icon(x.icon, 34), el("h3", { text: x.title }), el("p", { text: x.text })])));
+  $("serviceSelect").addEventListener("change", (e) => e.target.classList.toggle("filled", !!e.target.value));
+  $("serviceSelect").append(...(P.services || []).map((x) => el("option", { text: x.title })));
+
+  $("aboutSub").textContent = P.aboutSub || "";
+  $("bio").replaceChildren(...(P.about || P.bio || "").split("\n\n").map((t) => el("span", { class: "para", text: t })));
+  $("skills").replaceChildren(...(P.skills || []).map((x) => {
+    const { name, icon: slug } = typeof x === "string" ? { name: x } : x;
+    const mark = slug
+      ? el("img", { src: `https://cdn.simpleicons.org/${slug}/e8e8e8`, alt: "", loading: "lazy" })
+      : el("span", { text: name.slice(0, 2) });
+    return el("div", { class: "skill" }, [el("div", { class: "ring" }, mark), el("p", { text: name })]);
+  }));
+
+  const fc = [];
+  if (L.email) fc.push(el("a", { href: `mailto:${L.email}` }, [icon("mail", 18), L.email]));
+  if (L.phone) fc.push(el("a", { href: `tel:${L.phone.replace(/\s/g, "")}` }, [icon("phoneCall", 18), L.phone]));
+  $("footerContact").replaceChildren(...fc);
+  $("copyright").textContent = `© ${new Date().getFullYear()} ${P.name || ""}`;
+
+  // No server on GitHub Pages: the form opens the visitor's email app with everything filled in.
+  $("contactForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const lines = [`Name: ${f.name}`, `Email: ${f.email}`];
+    if (f.phone) lines.push(`Phone: ${f.phone}`);
+    if (f.service) lines.push(`Service: ${f.service}`);
+    if (f.timeline) lines.push(`Timeline: ${f.timeline}`);
+    const body = [...lines, "", f.details].join("\n");
+    const subject = `Project inquiry${f.service ? ` — ${f.service}` : ""}`;
+    window.location.href = `mailto:${L.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
 
   /* ---------- Cards ---------- */
   const card = (app) => {
@@ -81,36 +175,59 @@
     ]);
   };
 
-  const renderGrid = () => {
-    $("grid").replaceChildren(...APPS.map(card));
-    $("count").textContent = `(${APPS.length})`;
-    updateArrows();
+  /* ---------- Sections: each one is a horizontal card list ---------- */
+  const SECTIONS = [
+    { title: "Mobile Apps", items: APPS, kind: "phone" },
+    { title: "Websites", items: WEBSITES, kind: "browser" }
+  ];
+
+  const section = ({ title, items, kind }) => {
+    const grid = el("div", { class: "grid" }, items.map((app) => card({ ...app, kind })));
+    const prev = el("button", { class: "arrow", "aria-label": `Previous ${title}`, text: "‹" });
+    const next = el("button", { class: "arrow", "aria-label": `Next ${title}`, text: "›" });
+    // Each arrow click moves by however many whole cards fit on screen.
+    const step = () => {
+      const w = (grid.querySelector(".card")?.offsetWidth || 300) + 22;
+      return Math.max(1, Math.floor(grid.clientWidth / w)) * w;
+    };
+    const update = () => {
+      prev.disabled = grid.scrollLeft <= 2;
+      next.disabled = grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 2;
+      // Nothing to scroll (e.g. a single card): hide the arrows altogether.
+      prev.parentElement.hidden = prev.disabled && next.disabled;
+    };
+    prev.addEventListener("click", () => grid.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => grid.scrollBy({ left: step(), behavior: "smooth" }));
+    grid.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    const node = el("section", { class: "apps-section" }, [
+      el("div", { class: "section-head" }, [
+        el("h2", {}, [title + " ", el("span", { class: "count", text: `(${items.length})` })]),
+        el("div", { class: "scroll-btns" }, [prev, next])
+      ]),
+      grid
+    ]);
+    requestAnimationFrame(update);
+    return node;
   };
 
-  /* ---------- Horizontal card list ---------- */
-  const grid = $("grid");
-  // Each arrow click moves by however many whole cards fit on screen.
-  const step = () => {
-    const w = (grid.querySelector(".card")?.offsetWidth || 300) + 22;
-    return Math.max(1, Math.floor(grid.clientWidth / w)) * w;
+  const renderSections = () => {
+    $("sections").replaceChildren(...SECTIONS.filter((x) => x.items.length).map(section));
   };
-  function updateArrows() {
-    const max = grid.scrollWidth - grid.clientWidth - 2;
-    $("prev").disabled = grid.scrollLeft <= 2;
-    $("next").disabled = grid.scrollLeft >= max;
-  }
-  $("prev").addEventListener("click", () => grid.scrollBy({ left: -step(), behavior: "smooth" }));
-  $("next").addEventListener("click", () => grid.scrollBy({ left: step(), behavior: "smooth" }));
-  grid.addEventListener("scroll", updateArrows, { passive: true });
-  window.addEventListener("resize", updateArrows);
 
   /* ---------- Demo modal ---------- */
   const modal = $("modal"), frame = $("frame"), loader = $("loader");
-  const DEVICE_W = 414, DEVICE_H = 868; // phone frame incl. bezel
+  // Frame sizes incl. bezel: a phone for apps, a desktop browser window for websites.
+  const FRAMES = { phone: [414, 868], browser: [1280, 820] };
+  let frameKind = "phone";
 
   const fitDevice = () => {
-    const s = Math.min(1, (window.innerHeight - 48) / DEVICE_H, (window.innerWidth - 380) / DEVICE_W);
-    $("deviceWrap").style.setProperty("--s", Math.max(0.4, s).toFixed(3));
+    const [w, h] = FRAMES[frameKind];
+    const s = Math.min(1, (window.innerHeight - 48) / h, (window.innerWidth - 380) / w);
+    const wrap = $("deviceWrap");
+    wrap.style.setProperty("--s", Math.max(frameKind === "phone" ? 0.4 : 0.3, s).toFixed(3));
+    wrap.style.setProperty("--w", w + "px");
+    wrap.style.setProperty("--h", h + "px");
   };
 
   function openDemo(app) {
@@ -120,7 +237,12 @@
     $("modal-title").textContent = app.name;
     $("modal-desc").textContent = app.description || app.tagline || "";
     $("modal-tags").replaceChildren(...(app.tags || []).map((t) => el("span", { class: "tag", text: t })));
-    $("modal-hint").textContent = app.demo
+    frameKind = app.kind === "browser" ? "browser" : "phone";
+    $("device").classList.toggle("browser", frameKind === "browser");
+    $("browserUrl").textContent = app.url || "";
+    $("modal-hint").textContent = frameKind === "browser"
+      ? "Tip: this is the real site running on sample data — use the demo buttons on its home page to sign in as each role."
+      : app.demo
       ? "Tip: this is the real app compiled to web. Some native-only features may be simulated."
       : app.prototype
         ? "Tip: use it like the real app — tap the buttons and drag to scroll."
@@ -138,10 +260,10 @@
     if (app.logo) logo.append(el("img", { src: app.logo, alt: "" }));
     logo.hidden = !app.logo;
     loader.hidden = false;
-    waitForApp(!!app.demo);
+    waitForApp(!!app.demo && frameKind === "phone");
     // Figma pads the prototype inside its embed; zooming the iframe crops that padding away.
     frame.style.transform = app.demo || app.prototype ? "" : `scale(${app.figmaZoom || 1.33})`;
-    frame.parentElement.classList.toggle("live", !!app.demo);
+    frame.parentElement.classList.toggle("live", !!app.demo && frameKind === "phone");
     frame.src = d.frame;
     fitDevice();
     modal.hidden = false;
@@ -185,5 +307,5 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeDemo(); });
   window.addEventListener("resize", fitDevice);
 
-  renderGrid();
+  renderSections();
 })();

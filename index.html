@@ -5,36 +5,101 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Flutter Portfolio</title>
   <meta name="description" content="Live demos of my Flutter apps — try them right in your browser.">
-  <link rel="stylesheet" href="css/style.css?v=202612160707">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=202612160741">
 </head>
 <body>
-  <header class="hero">
-    <div class="container">
-      <p class="eyebrow" id="role"></p>
-      <h1 id="name"></h1>
-      <p class="bio" id="bio"></p>
-      <div class="links" id="links"></div>
+  <nav class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="logo" href="#top" id="logo"></a>
+      <div class="nav-links">
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About me</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact me</a>
+      </div>
+      <a class="btn primary sm" href="#contact">Hire Me</a>
     </div>
+  </nav>
+
+  <header class="hero container">
+    <div class="hero-text">
+      <p class="hello">Hi I am</p>
+      <p class="hero-name" id="name"></p>
+      <h1 class="hero-role" id="role"></h1>
+      <div class="socials" id="socials"></div>
+      <div class="hero-actions" id="heroActions">
+        <a class="btn primary" href="#contact">Hire Me</a>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="hero-photo"><div class="photo-circle" id="photo"></div></div>
   </header>
 
-  <main class="container">
-    <div class="section-head">
-      <h2>Apps <span class="count" id="count"></span></h2>
-      <div class="scroll-btns">
-        <button class="arrow" id="prev" aria-label="Previous apps">&#8249;</button>
-        <button class="arrow" id="next" aria-label="Next apps">&#8250;</button>
+  <section class="block container" id="services">
+    <h2 class="block-title">Services</h2>
+    <p class="block-sub" id="servicesSub"></p>
+    <div class="services" id="servicesList"></div>
+  </section>
+
+  <section class="block container" id="about">
+    <h2 class="block-title">About Me</h2>
+    <p class="block-sub" id="aboutSub"></p>
+    <div class="about">
+      <div class="about-photo" id="aboutPhoto"></div>
+      <div class="about-text">
+        <p id="bio"></p>
+        <div class="hero-actions" id="aboutActions"></div>
       </div>
     </div>
-    <div class="grid" id="grid"></div>
-  </main>
+    <div class="skills" id="skills"></div>
+  </section>
 
+  <section class="block container" id="portfolio">
+    <h2 class="block-title">Portfolio</h2>
+    <p class="block-sub">Every project below is live — tap “Try live” to use it right in your browser.</p>
+    <div id="sections"></div>
+  </section>
+
+  <section class="block container" id="contact">
+    <h2 class="block-title">Contact me</h2>
+    <p class="block-sub">Have a project in mind? Send me the details and I’ll get back to you.</p>
+    <form class="contact" id="contactForm">
+      <input name="name" placeholder="Name" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="phone" placeholder="Phone Number">
+      <select name="service" id="serviceSelect"><option value="">Service Of Interest</option></select>
+      <input name="timeline" placeholder="Timeline">
+      <textarea name="details" placeholder="Project Details..." rows="4" required></textarea>
+      <button class="btn outline" type="submit">Send</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo" href="#top" id="footerLogo"></a>
+      <div class="nav-links">
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About me</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact me</a>
+      </div>
+      <div class="socials" id="footerSocials"></div>
+      <div class="footer-contact" id="footerContact"></div>
+      <p class="copyright" id="copyright"></p>
+    </div>
+  </footer>
 
   <!-- Live demo modal -->
   <div class="modal" id="modal" hidden>
     <div class="modal-backdrop" data-close></div>
     <div class="modal-body" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="device-wrap" id="deviceWrap">
-        <div class="device">
+        <div class="device" id="device">
+          <div class="browserbar" aria-hidden="true"><i></i><i></i><i></i><span class="url" id="browserUrl"></span></div>
           <div class="notch"></div>
           <div class="screen">
             <div class="statusbar" aria-hidden="true"><span class="sb-time">9:41</span><span class="sb-icons"><i class="sb-signal"></i><i class="sb-batt"></i></span></div>
@@ -58,7 +123,7 @@
     </div>
   </div>
 
-  <script src="js/apps.js?v=202612160707"></script>
-  <script src="js/main.js?v=202612160707"></script>
+  <script src="js/apps.js?v=202612160741"></script>
+  <script src="js/main.js?v=202612160741"></script>
 </body>
 </html>

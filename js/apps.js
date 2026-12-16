@@ -5,14 +5,45 @@
 
 window.PROFILE = {
   name: "Mohamed Fathy",
-  role: "Flutter Developer",
-  bio: "I build cross-platform mobile apps with Flutter. Every app below is live — tap “Try live” to use it right in your browser.",
+  role: "Software Developer",
+  logo: "Mohamed",            // text shown as the logo (first part white, the rest orange)
+  photo: "assets/me.jpg",     // hero portrait (square); empty shows your initials
+  aboutPhoto: "assets/me-about.jpg",
+  bio: "I build cross-platform mobile apps with Flutter and web platforms with Laravel and React. Everything below is live — tap “Try live” to use it right in your browser.",
+  aboutSub: "Flutter developer with a Laravel backend · Port Said, Egypt · open to remote and relocation",
+  about:
+    "I'm a software developer with 4+ years shipping cross-platform apps for iOS, Android and the web. At Faradah Technology I built Rwa, a fintech app, end to end in Flutter — from the first screen to its production release — and I build and maintain Laravel APIs for Sawaqif, a digital waqf marketplace, and web platforms like Top Ten with Laravel and React.\n\nBefore that I led three connected Flutter apps for Super Be's delivery platform (Delivery, Admin and Vendor), and worked remotely with a Netherlands-based team on Cabby, a car rental app. Because I work on both the mobile and backend layers, I can take a feature from the database to the screen without waiting on anyone.",
+  // Hero stats; numbers can be text ("4+")
+  stats: [
+    { value: "4+", label: "Years experience" },
+    { value: "auto", label: "Live projects" },   // "auto" counts the projects on this page
+    { value: "3", label: "Companies" }
+  ],
   links: {
     github: "https://github.com/mfathy70",
     linkedin: "https://www.linkedin.com/in/mohammed-fathy-768b54205/",
     email: "mohamedfathy72002@gmail.com",
-    cv: ""     // e.g. "assets/cv.pdf"
-  }
+    phone: "+20 120 247 9600",
+    cv: "assets/Mohamed_Fathy_CV.pdf"
+  },
+  servicesSub: "From the first screen to the store release — mobile and web, end to end",
+  services: [
+    { icon: "phone", title: "Flutter Apps", text: "Cross-platform Android & iOS apps from one codebase, built with GetX or Provider." },
+    { icon: "globe", title: "Web Platforms", text: "Multi-role web platforms with Laravel APIs and React + TypeScript frontends." },
+    { icon: "plug", title: "API Integration", text: "REST APIs, authentication, OTP login and clean data layers that handle errors well." },
+    { icon: "bolt", title: "Realtime Features", text: "Live order tracking, chat and push notifications with Firebase and Pusher." },
+    { icon: "card", title: "Payments", text: "Payment gateways, wallets and checkout flows that customers can trust." },
+    { icon: "brush", title: "Pixel-perfect UI", text: "Figma designs turned into smooth, responsive screens — RTL Arabic included." }
+  ],
+  // icon: a slug from simpleicons.org
+  skills: [
+    { name: "Flutter", icon: "flutter" },
+    { name: "Dart", icon: "dart" },
+    { name: "Laravel", icon: "laravel" },
+    { name: "Firebase", icon: "firebase" },
+    { name: "Supabase", icon: "supabase" },
+    { name: "React", icon: "react" }
+  ]
 };
 
 /*
@@ -149,5 +180,23 @@ window.APPS = [
     apk: "",
     video: "",
     repo: ""
+  }
+];
+
+/*
+ * Websites: same fields as APPS. `demo` opens in a desktop browser frame.
+ *  url : the address shown in the frame's address bar (cosmetic)
+ */
+window.WEBSITES = [
+  {
+    name: "Top Ten (توب تن)",
+    tagline: "Grant management as a service: vetted projects, funded in a few clicks",
+    description:
+      "A grant-management platform for donors in Saudi Arabia. Grant experts upload project proposals, AI scores them, trustee researchers review them, and approved projects join a ready pool. Each donor sets a budget and focus areas, gets AI-nominated projects and funds the one they pick. Separate portals for donors, grant experts and admins, Arabic-first (RTL) with English.",
+    tags: ["Laravel", "React", "TypeScript"],
+    color: "#0D0035",
+    logo: "assets/topten-logo.svg",
+    demo: "topten-app/",
+    url: "Top Ten · live demo"
   }
 ];

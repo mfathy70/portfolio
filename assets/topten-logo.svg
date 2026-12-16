@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 128 128">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB020" />
+      <stop offset="1" stop-color="#FFB020" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <path d="M0 22V100H34V22Z" fill="#FFFFFF" />
+  <rect width="34" height="22" fill="#FFB020" />
+  <path d="M44 0H128V86Q128 100 114 100H44Z" fill="#FFFFFF" />
+  <rect x="66" y="22" width="40" height="56" fill="url(#fade)" />
+</svg>
