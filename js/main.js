@@ -74,6 +74,7 @@
   /* ---------- Cards ---------- */
   const card = (app) => {
     const cover = el("div", { class: "cover", style: `--c:${app.color || "#5B8CFF"}` });
+    if (app.coverBg) cover.style.background = app.coverBg;
     if (app.cover) cover.append(el("img", { src: app.cover, alt: `${app.name} screenshot`, loading: "lazy" }));
     else if (app.logo) cover.append(el("img", { class: "logo", src: app.logo, alt: `${app.name} logo` }));
     else cover.append(el("span", { class: "mono", text: initials(app.name) }));

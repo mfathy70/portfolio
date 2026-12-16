@@ -25,6 +25,7 @@ window.PROFILE = {
  *  video : YouTube / Drive link (for features that don't work on web)
  *  repo  : source code link (leave empty if private)
  *  cover : screenshot path, e.g. "assets/food-app.png" (optional)
+ *  coverBg: optional CSS background for the tile (e.g. a light one for a dark/colourful logo)
  *  logo  : app logo shown on the colored tile when there is no cover, e.g. "assets/rwa-logo.svg"
  *  color : accent color for the card
  */
@@ -38,6 +39,112 @@ window.APPS = [
     cover: "",
     logo: "assets/rwa-logo.svg",
     demo: "rwa-app/", // the real Flutter app built for web, running on fake data (demo branch)
+    prototype: "",
+    figma: "",
+    apk: "",
+    video: "",
+    repo: ""
+  },
+  {
+    name: "B38 Fitness Club",
+    tagline: "Your gym membership, classes and progress in one bold app",
+    description: "The member app for a fitness club. Book classes, join and discuss club events, share workout stories and request a trainer, while tracking your membership, attendance, InBody results, PT sessions and nutrition plans.",
+    tags: ["Flutter", "GetX"],
+    color: "#3A1010",
+    cover: "",
+    logo: "assets/b38-logo.png",
+    demo: "b38-app/",
+    prototype: "",
+    figma: "",
+    apk: "",
+    video: "",
+    repo: ""
+  },
+  {
+    name: "Cabby",
+    tagline: "Rent a taxi by the hour, straight from your phone",
+    description: "A Dutch rental app for taxi drivers. After signing up with their licences and signing the rental agreement, drivers book cars by the hour from a live availability and price chart, pay in the app, lock and unlock the car, report damage with photos and chat with support.",
+    tags: ["Flutter", "Provider"],
+    color: "#2D46C4",
+    cover: "",
+    logo: "assets/cabby-logo.png",
+    demo: "cabby-app/",
+    prototype: "",
+    figma: "",
+    apk: "",
+    video: "",
+    repo: ""
+  },
+  {
+    name: "Fitness Factory",
+    tagline: "Gym classes, membership and progress in one app",
+    description: "A gym members' app to book group classes by date, coach or class type, and track membership, attendance, In-Body results and personal-training sessions. Members can freeze their membership, invite guests, top up credit and follow club news and offers.",
+    tags: ["Flutter", "GetX"],
+    color: "#2A2526",
+    cover: "",
+    logo: "assets/fitness-logo.png",
+    demo: "fitness-app/",
+    prototype: "",
+    figma: "",
+    apk: "",
+    video: "",
+    repo: ""
+  },
+  {
+    name: "Sulok (سلوك)",
+    tagline: "Daily spiritual programs guided by your sheikh",
+    description: "A mentoring app where a sheikh builds programs of daily tasks (prayers, adhkar, Quran reading and memorization) for his students. Students tick off tasks, earn points and track progress; the sheikh manages students, reviews reports and messages each one directly.",
+    tags: ["Flutter", "GetX"],
+    color: "#027966",
+    cover: "",
+    logo: "assets/sulok-logo.svg",
+    demo: "sulok-app/",
+    prototype: "",
+    figma: "",
+    apk: "",
+    video: "",
+    repo: ""
+  },
+  {
+    name: "SB Delivery",
+    tagline: "The SuperBe captain's app: pick up, deliver, get paid",
+    description: "Drivers on the SuperBe platform receive new orders in real time and move each one through acceptance, vendor pickup, invoice upload and delivery, adjusting the total when a customer adds items. They also manage their shift, cash, wallet, ratings and daily reports, and chat with support.",
+    tags: ["Flutter", "Provider"],
+    color: "#2764B4",
+    coverBg: "linear-gradient(135deg, #ffffff, #dde8f6)",
+    cover: "",
+    logo: "assets/sbdelivery-logo.png",
+    demo: "sbdelivery-app/",
+    prototype: "",
+    figma: "",
+    apk: "",
+    video: "",
+    repo: ""
+  },
+  {
+    name: "SB Admin",
+    tagline: "The control room of the SuperBe delivery platform",
+    description: "Admins watch every order across the platform and move it through its lifecycle, from new to delivered, cancelled or failed, and can place manual or super-services orders themselves. They also answer customer support chats in real time and manage customers' wallet and loyalty balances.",
+    tags: ["Flutter", "Provider"],
+    color: "#5E548E",
+    cover: "",
+    logo: "assets/sbadmin-logo.png",
+    demo: "sbadmin-app/",
+    prototype: "",
+    figma: "",
+    apk: "",
+    video: "",
+    repo: ""
+  },
+  {
+    name: "SB Vendor",
+    tagline: "The store side of the SuperBe delivery platform",
+    description: "Restaurants and shops on SuperBe receive incoming orders, accept them with a preparation time and follow them to delivery with the assigned captain. They also manage their menu (categories, products, prices, offers, options, stock) and branch settings such as opening hours, delivery fees and busy status.",
+    tags: ["Flutter", "Provider"],
+    color: "#7FA876",
+    cover: "",
+    logo: "assets/sbvendor-logo.png",
+    demo: "sbvendor-app/",
     prototype: "",
     figma: "",
     apk: "",
