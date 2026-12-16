@@ -68,10 +68,6 @@
   const L = P.links || {};
   document.title = `${P.name || "Portfolio"} — ${P.role || "Developer"}`;
 
-  const logoText = P.logo || (P.name || "").split(" ")[0] || "Portfolio";
-  ["logo", "footerLogo"].forEach((id) => {
-    $(id).replaceChildren(el("span", { text: logoText.slice(0, 1) }), el("b", { text: logoText.slice(1) }));
-  });
 
   $("name").textContent = P.name || "";
   $("role").textContent = P.role || "";
