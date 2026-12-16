@@ -120,7 +120,17 @@
   $("serviceSelect").append(...(P.services || []).map((x) => el("option", { text: x.title })));
 
   $("aboutSub").textContent = P.aboutSub || "";
-  $("bio").replaceChildren(...(P.about || P.bio || "").split("\n\n").map((t) => el("span", { class: "para", text: t })));
+  // "**word**" → bold; built with DOM nodes, never innerHTML.
+  const rich = (t) => t.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? el("strong", { text: part }) : part));
+  $("bio").replaceChildren(...(P.about || P.bio || "").split("\n\n").map((t) => el("span", { class: "para" }, rich(t))));
+  $("timeline").replaceChildren(...(P.experience || []).map((x) =>
+    el("li", { class: "tl-item" + (x.edu ? " edu" : "") }, [
+      el("span", { class: "tl-when", text: x.when }),
+      el("h3", { text: x.title }),
+      el("p", { class: "tl-where", text: x.where }),
+      x.text ? el("p", { class: "tl-text", text: x.text }) : null
+    ])));
+  $("timeline").hidden = !(P.experience || []).length;
   // Skills drift slowly to the left forever: the list is drawn twice and the
   // track slides by exactly one copy, so the loop has no visible seam.
   const skill = (x) => {
