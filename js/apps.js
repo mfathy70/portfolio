@@ -40,8 +40,7 @@ window.PROFILE = {
     { name: "Dart", icon: "dart" },
     { name: "Laravel", icon: "laravel" },
     { name: "Firebase", icon: "firebase" },
-    { name: "Supabase", icon: "supabase" },
-    { name: "React", icon: "react" }
+    { name: "Supabase", icon: "supabase" }
   ]
 };
 
