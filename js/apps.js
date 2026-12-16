@@ -24,7 +24,8 @@ window.PROFILE = {
  *  apk   : latest APK from Releases    → https://github.com/mfathy70/<repo>/releases/latest/download/<repo>.apk
  *  video : YouTube / Drive link (for features that don't work on web)
  *  repo  : source code link (leave empty if private)
- *  cover : screenshot path, e.g. "assets/food-app.png" (optional — falls back to a colored tile)
+ *  cover : screenshot path, e.g. "assets/food-app.png" (optional)
+ *  logo  : app logo shown on the colored tile when there is no cover, e.g. "assets/rwa-logo.svg"
  *  color : accent color for the card
  */
 window.APPS = [
@@ -33,8 +34,9 @@ window.APPS = [
     tagline: "Give to the causes you care about — and see where it goes",
     description: "A donation platform for non-profit organizations. Discover and subscribe to charities, choose exactly which projects your donations fund, and follow their impact over time.",
     tags: ["Flutter"],
-    color: "#C62A3A",
+    color: "#06213E",
     cover: "",
+    logo: "assets/rwa-logo.svg",
     demo: "rwa-app/", // the real Flutter app built for web, running on fake data (demo branch)
     prototype: "",
     figma: "",
