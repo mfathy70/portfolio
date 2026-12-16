@@ -37,9 +37,17 @@ window.PROFILE = {
   skills: [
     { name: "Flutter", icon: "flutter" },
     { name: "Dart", icon: "dart" },
+    { name: "Android", icon: "android" },
+    { name: "iOS", icon: "apple" },
     { name: "Laravel", icon: "laravel" },
+    { name: "PHP", icon: "php" },
     { name: "Firebase", icon: "firebase" },
-    { name: "Supabase", icon: "supabase" }
+    { name: "Supabase", icon: "supabase" },
+    { name: "GraphQL", icon: "graphql" },
+    { name: "Git", icon: "git" },
+    { name: "Jira", icon: "jira" },
+    { name: "Asana", icon: "asana" },
+    { name: "Python", icon: "python" }
   ]
 };
 

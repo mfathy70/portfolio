@@ -121,13 +121,20 @@
 
   $("aboutSub").textContent = P.aboutSub || "";
   $("bio").replaceChildren(...(P.about || P.bio || "").split("\n\n").map((t) => el("span", { class: "para", text: t })));
-  $("skills").replaceChildren(...(P.skills || []).map((x) => {
+  // Skills drift slowly to the left forever: the list is drawn twice and the
+  // track slides by exactly one copy, so the loop has no visible seam.
+  const skill = (x) => {
     const { name, icon: slug } = typeof x === "string" ? { name: x } : x;
     const mark = slug
       ? el("img", { src: `https://cdn.simpleicons.org/${slug}/e8e8e8`, alt: "", loading: "lazy" })
       : el("span", { text: name.slice(0, 2) });
     return el("div", { class: "skill" }, [el("div", { class: "ring" }, mark), el("p", { text: name })]);
-  }));
+  };
+  const skillList = P.skills || [];
+  const copy = (hidden) => el("div", { class: "skills-copy", ...(hidden ? { "aria-hidden": "true" } : {}) }, skillList.map(skill));
+  const track = el("div", { class: "skills-track" }, [copy(false), copy(true)]);
+  track.style.setProperty("--dur", `${Math.max(20, skillList.length * 4)}s`);
+  $("skills").replaceChildren(track);
 
   const fc = [];
   if (L.email) fc.push(el("a", { href: `mailto:${L.email}` }, [icon("mail", 18), L.email]));
