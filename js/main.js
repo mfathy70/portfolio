@@ -53,23 +53,6 @@
   if (L.linkedin) $("links").append(linkBtn("LinkedIn", L.linkedin, "btn ghost"));
   if (L.email) $("links").append(el("a", { class: "btn ghost", href: `mailto:${L.email}`, text: "Email" }));
   if (L.cv) $("links").append(linkBtn("Download CV", L.cv, "btn primary"));
-  $("footer").textContent = `© ${new Date().getFullYear()} ${P.name || ""} · Built with Flutter Web + GitHub Pages`;
-
-  /* ---------- Filters ---------- */
-  const allTags = [...new Set(APPS.flatMap((a) => a.tags || []))];
-  let active = "All";
-  const renderFilters = () => {
-    $("filters").replaceChildren(
-      ...["All", ...allTags].map((t) =>
-        el("button", {
-          class: "chip" + (t === active ? " on" : ""),
-          "aria-pressed": String(t === active),
-          text: t,
-          onclick: () => { active = t; renderFilters(); renderGrid(); }
-        })
-      )
-    );
-  };
 
   /* ---------- Cards ---------- */
   const card = (app) => {
@@ -99,10 +82,27 @@
   };
 
   const renderGrid = () => {
-    const list = active === "All" ? APPS : APPS.filter((a) => (a.tags || []).includes(active));
-    $("grid").replaceChildren(...list.map(card));
-    $("count").textContent = `(${list.length})`;
+    $("grid").replaceChildren(...APPS.map(card));
+    $("count").textContent = `(${APPS.length})`;
+    updateArrows();
   };
+
+  /* ---------- Horizontal card list ---------- */
+  const grid = $("grid");
+  // Each arrow click moves by however many whole cards fit on screen.
+  const step = () => {
+    const w = (grid.querySelector(".card")?.offsetWidth || 300) + 22;
+    return Math.max(1, Math.floor(grid.clientWidth / w)) * w;
+  };
+  function updateArrows() {
+    const max = grid.scrollWidth - grid.clientWidth - 2;
+    $("prev").disabled = grid.scrollLeft <= 2;
+    $("next").disabled = grid.scrollLeft >= max;
+  }
+  $("prev").addEventListener("click", () => grid.scrollBy({ left: -step(), behavior: "smooth" }));
+  $("next").addEventListener("click", () => grid.scrollBy({ left: step(), behavior: "smooth" }));
+  grid.addEventListener("scroll", updateArrows, { passive: true });
+  window.addEventListener("resize", updateArrows);
 
   /* ---------- Demo modal ---------- */
   const modal = $("modal"), frame = $("frame"), loader = $("loader");
@@ -125,13 +125,20 @@
       : app.prototype
         ? "Tip: use it like the real app — tap the buttons and drag to scroll."
         : "Tip: this is a clickable Figma prototype of the app's design — tap around to explore the flows.";
-    const acts = [linkBtn("Open full screen ↗", d.open, "btn primary")];
+    const acts = [];
     if (app.apk) acts.push(linkBtn("⬇ Download APK", app.apk));
     if (app.video) acts.push(linkBtn("Watch video", app.video));
     if (app.repo) acts.push(linkBtn("Source code", app.repo));
     $("modal-actions").replaceChildren(...acts);
 
+    $("loaderText").textContent = `Loading ${app.name}…`;
+    const logo = $("loaderLogo");
+    logo.replaceChildren();
+    logo.style.background = app.coverBg || app.color || "";
+    if (app.logo) logo.append(el("img", { src: app.logo, alt: "" }));
+    logo.hidden = !app.logo;
     loader.hidden = false;
+    waitForApp(!!app.demo);
     // Figma pads the prototype inside its embed; zooming the iframe crops that padding away.
     frame.style.transform = app.demo || app.prototype ? "" : `scale(${app.figmaZoom || 1.33})`;
     frame.parentElement.classList.toggle("live", !!app.demo);
@@ -144,15 +151,39 @@
 
   function closeDemo() {
     modal.hidden = true;
+    clearInterval(waitTimer);
     frame.src = "about:blank"; // stops the app so it doesn't keep running
     document.body.classList.remove("lock");
   }
 
-  frame.addEventListener("load", () => { if (frame.src !== "about:blank") loader.hidden = true; });
+  // A Flutter app's page loads long before the app draws, so the loader stays
+  // until the app shows its first frame, not just until the page loads.
+  let waitTimer = null;
+  function waitForApp(isFlutter) {
+    clearInterval(waitTimer);
+    const started = Date.now();
+    let loaded = false;
+    frame.onload = () => {
+      if (frame.src === "about:blank") return;
+      loaded = true;
+      if (!isFlutter) { loader.hidden = true; return; }
+      try { frame.contentWindow.addEventListener("flutter-first-frame", done); } catch { done(); }
+    };
+    function done() { clearInterval(waitTimer); setTimeout(() => (loader.hidden = true), 150); }
+    if (!isFlutter) return;
+    waitTimer = setInterval(() => {
+      if (Date.now() - started > 45000) return done();
+      try {
+        const doc = frame.contentDocument;
+        const view = doc && doc.querySelector("flutter-view, flt-glass-pane");
+        const root = view && (view.shadowRoot || view);
+        if (loaded && root && root.querySelector("canvas, flt-scene")) done();
+      } catch { if (loaded) done(); }
+    }, 250);
+  }
   modal.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeDemo(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeDemo(); });
   window.addEventListener("resize", fitDevice);
 
-  renderFilters();
   renderGrid();
 })();
