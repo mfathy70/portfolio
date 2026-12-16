@@ -5,8 +5,8 @@
   --border: #2e2e2e;
   --text: #f2f2f2;
   --muted: #9a9a9a;
-  --primary: #fd6f00;
-  --primary-2: #e46400;
+  --primary: #2f7bff;
+  --primary-2: #1f63e0;
   --radius: 14px;
   font-family: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -28,7 +28,7 @@ a { color: inherit; }
 }
 .btn:hover { transform: translateY(-1px); }
 .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-.btn.primary:hover { background: #ff8424; border-color: #ff8424; }
+.btn.primary:hover { background: #4d90ff; border-color: #4d90ff; }
 .btn.outline { background: transparent; border-color: #8a8a8a; color: #d0d0d0; }
 .btn.outline:hover { border-color: var(--primary); color: var(--primary); }
 .btn.sm { padding: 9px 22px; font-size: .88rem; }
@@ -55,7 +55,7 @@ a { color: inherit; }
 .hero-name { margin: 4px 0 6px; color: #cfcfcf; font-size: 1.6rem; font-weight: 700; }
 .hero-role {
   margin: 0 0 26px; font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1.08; font-weight: 900;
-  background: linear-gradient(90deg, #c45200, var(--primary) 55%, #ff9a3d); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background: linear-gradient(90deg, #1a56d6, var(--primary) 55%, #6aa8ff); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .socials { display: flex; gap: 14px; }
 .social {
@@ -101,7 +101,7 @@ a { color: inherit; }
 
 .initials {
   font-size: clamp(5rem, 12vw, 9rem); font-weight: 900; letter-spacing: .02em;
-  background: linear-gradient(135deg, #ff9a3d, var(--primary) 50%, #8a3600); -webkit-background-clip: text; background-clip: text; color: transparent;
+  background: linear-gradient(135deg, #6aa8ff, var(--primary) 50%, #0f3a8a); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 
 /* ---------- Content blocks ---------- */
