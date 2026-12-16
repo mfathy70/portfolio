@@ -100,18 +100,22 @@
   $("stats").replaceChildren(...stats.map(([n, label]) =>
     el("div", { class: "stat" }, [el("strong", { text: `${n}` }), el("span", { text: label })])));
 
-  const photo = (src) => src
-    ? (/\.png$/i.test(src)
-      ? el("div", { class: "cutout-clip" }, el("img", { src, alt: P.name || "" }))
-      : el("img", { src, alt: P.name || "" }))
-    : el("span", { class: "initials", text: initials(P.name || "?") });
-  // A transparent cut-out (PNG) stands in front of the shape with the head above it, like the design.
+  // Portrait is optional: without one the hero and About run full width.
   const isCutout = (src) => /\.png$/i.test(src || "");
-  $("photo").replaceChildren(photo(P.photo));
-  $("photo").classList.toggle("cutout", isCutout(P.photo));
+  const photo = (src) => isCutout(src)
+    ? el("div", { class: "cutout-clip" }, el("img", { src, alt: P.name || "" }))
+    : el("img", { src, alt: P.name || "" });
   const aboutSrc = P.aboutPhoto || P.photo;
-  $("aboutPhoto").replaceChildren(photo(aboutSrc));
-  $("aboutPhoto").classList.toggle("cutout", isCutout(aboutSrc));
+  document.querySelector(".hero").classList.toggle("no-photo", !P.photo);
+  document.querySelector(".about").classList.toggle("no-photo", !aboutSrc);
+  if (P.photo) {
+    $("photo").replaceChildren(photo(P.photo));
+    $("photo").classList.toggle("cutout", isCutout(P.photo));
+  }
+  if (aboutSrc) {
+    $("aboutPhoto").replaceChildren(photo(aboutSrc));
+    $("aboutPhoto").classList.toggle("cutout", isCutout(aboutSrc));
+  }
 
   $("servicesSub").textContent = P.servicesSub || "";
   $("servicesList").replaceChildren(...(P.services || []).map((x) =>

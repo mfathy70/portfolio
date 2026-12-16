@@ -73,6 +73,12 @@ a { color: inherit; }
 .stat span { font-size: .95rem; font-weight: 700; color: #e6e6e6; }
 
 .hero-photo { display: grid; place-items: center; }
+.hero.no-photo { grid-template-columns: 1fr; min-height: 0; padding: 110px 0 30px; }
+.hero.no-photo .hero-photo, .about.no-photo .about-photo { display: none; }
+.hero.no-photo .hero-role { font-size: clamp(2.8rem, 7vw, 5.6rem); }
+.about.no-photo { grid-template-columns: 1fr; max-width: 900px; margin: 0 auto; }
+.about.no-photo .about-text p { text-align: center; }
+.about.no-photo .hero-actions { justify-content: center; }
 .photo-circle, .about-photo {
   overflow: hidden; display: grid; place-items: center;
   background: radial-gradient(circle at 50% 40%, #2a2a2a, #1d1d1d 70%);
