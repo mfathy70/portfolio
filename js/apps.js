@@ -8,7 +8,7 @@ window.PROFILE = {
   role: "Software Developer",
   photo: "",                  // optional portrait, e.g. "assets/me.jpg" (a transparent PNG stands out of the circle); empty hides it
   bio: "I build cross-platform mobile apps with Flutter and web platforms with Laravel and React. Everything below is live — tap “Try live” to use it right in your browser.",
-  aboutSub: "Flutter developer with a Laravel backend · Port Said, Egypt · open to remote and relocation",
+  aboutSub: "Flutter and Laravel Developer · Port Said, Egypt · open to remote and relocation",
   // **text** is shown in bold white
   about:
     "I'm a software developer with **4+ years** shipping cross-platform apps for iOS, Android and the web. At Faradah Technology I built **Rwa**, a fintech app, end to end in Flutter — from the first screen to its production release.\n\nI also build and maintain Laravel APIs for **Sawaqif**, a digital waqf marketplace, and web platforms like **Top Ten**. Before that I led the three connected Flutter apps of **Super Be's** delivery platform and worked remotely with a Netherlands-based team on **Cabby**.\n\nBecause I work on both the mobile and backend layers, I can take a feature from the database to the screen without waiting on anyone.",
