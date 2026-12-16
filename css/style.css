@@ -73,6 +73,9 @@ a { color: inherit; }
 .stat span { font-size: .95rem; font-weight: 700; color: #e6e6e6; }
 
 .hero-photo { display: grid; place-items: center; }
+/* Buttons on the left, stats pushed to the far right of the same row. */
+.hero-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; margin-top: 44px; }
+.hero-bottom .hero-actions { margin: 0; }
 .hero.no-photo { grid-template-columns: 1fr; min-height: 0; padding: 110px 0 30px; }
 .hero.no-photo .hero-photo, .about.no-photo .about-photo { display: none; }
 .hero.no-photo .hero-role { font-size: clamp(2.8rem, 7vw, 5.6rem); }
@@ -316,6 +319,8 @@ a { color: inherit; }
   html { scroll-padding-top: 68px; }
   .container { width: calc(100% - 36px); }
   .hero-actions { margin: 32px 0 36px; gap: 14px; }
+  .hero-bottom { margin-top: 32px; }
+  .hero-bottom .stats { width: 100%; }
   .stats { display: flex; padding: 18px 0; }
   .stat { flex: 1; padding: 0 14px; }
   .stat strong { font-size: 1.35rem; }
